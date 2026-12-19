@@ -82,9 +82,20 @@ def computeElasticPrincipalCircle(
     NumNodes: integer,
         the number of nodes of the principal graph
     Lambda: real,
-        the lambda parameter used the compute the elastic energy
+        edge stretching elasticity: weight of the sum of squared edge lengths
+        in the elastic energy
     Mu: real,
-        the lambda parameter used the compute the elastic energy
+        star bending elasticity: weight of the deviation of each star centre
+        from the mean of its neighbours in the elastic energy.
+        Lambda and Mu are absolute weights, while the data term of the energy
+        is a mean (point weights are normalised to sum to 1); they are not
+        rescaled with the number of nodes or the scale of the data. The
+        defaults (Lambda=0.01, Mu=0.1) suit graphs grown with the grammars.
+        Used to fit or refit a fixed graph (e.g. with refitGraph), they
+        contract it: a lattice fitted to points along its own edges loses
+        about 22% of its total edge length, from 25 to 1600 nodes. Values
+        divided by the number of nodes (e.g. Lambda=0.01/n_nodes) contract
+        it much less (7% at 25 nodes, under 1% from 400 nodes).
     InitNodes: integer,
         number of points to include in the initial graph
     MaxNumberOfIterations: integer,
@@ -330,9 +341,20 @@ def computeElasticPrincipalTree(
     NumNodes: integer,
         the number of nodes of the principal graph
     Lambda: real,
-        the lambda parameter used the compute the elastic energy
+        edge stretching elasticity: weight of the sum of squared edge lengths
+        in the elastic energy
     Mu: real,
-        the lambda parameter used the compute the elastic energy
+        star bending elasticity: weight of the deviation of each star centre
+        from the mean of its neighbours in the elastic energy.
+        Lambda and Mu are absolute weights, while the data term of the energy
+        is a mean (point weights are normalised to sum to 1); they are not
+        rescaled with the number of nodes or the scale of the data. The
+        defaults (Lambda=0.01, Mu=0.1) suit graphs grown with the grammars.
+        Used to fit or refit a fixed graph (e.g. with refitGraph), they
+        contract it: a lattice fitted to points along its own edges loses
+        about 22% of its total edge length, from 25 to 1600 nodes. Values
+        divided by the number of nodes (e.g. Lambda=0.01/n_nodes) contract
+        it much less (7% at 25 nodes, under 1% from 400 nodes).
     InitNodes: integer,
         number of points to include in the initial graph
     MaxNumberOfIterations: integer,
@@ -577,9 +599,20 @@ def computeElasticPrincipalCurve(
     NumNodes: integer,
         the number of nodes of the principal graph
     Lambda: real,
-        the lambda parameter used the compute the elastic energy
+        edge stretching elasticity: weight of the sum of squared edge lengths
+        in the elastic energy
     Mu: real,
-        the lambda parameter used the compute the elastic energy
+        star bending elasticity: weight of the deviation of each star centre
+        from the mean of its neighbours in the elastic energy.
+        Lambda and Mu are absolute weights, while the data term of the energy
+        is a mean (point weights are normalised to sum to 1); they are not
+        rescaled with the number of nodes or the scale of the data. The
+        defaults (Lambda=0.01, Mu=0.1) suit graphs grown with the grammars.
+        Used to fit or refit a fixed graph (e.g. with refitGraph), they
+        contract it: a lattice fitted to points along its own edges loses
+        about 22% of its total edge length, from 25 to 1600 nodes. Values
+        divided by the number of nodes (e.g. Lambda=0.01/n_nodes) contract
+        it much less (7% at 25 nodes, under 1% from 400 nodes).
     InitNodes: integer,
         number of points to include in the initial graph
     MaxNumberOfIterations: integer,
@@ -825,9 +858,20 @@ def fineTuneBR(
     NumNodes: integer,
         the number of nodes of the principal graph
     Lambda: real,
-        the lambda parameter used the compute the elastic energy
+        edge stretching elasticity: weight of the sum of squared edge lengths
+        in the elastic energy
     Mu: real,
-        the lambda parameter used the compute the elastic energy
+        star bending elasticity: weight of the deviation of each star centre
+        from the mean of its neighbours in the elastic energy.
+        Lambda and Mu are absolute weights, while the data term of the energy
+        is a mean (point weights are normalised to sum to 1); they are not
+        rescaled with the number of nodes or the scale of the data. The
+        defaults (Lambda=0.01, Mu=0.1) suit graphs grown with the grammars.
+        Used to fit or refit a fixed graph (e.g. with refitGraph), they
+        contract it: a lattice fitted to points along its own edges loses
+        about 22% of its total edge length, from 25 to 1600 nodes. Values
+        divided by the number of nodes (e.g. Lambda=0.01/n_nodes) contract
+        it much less (7% at 25 nodes, under 1% from 400 nodes).
     InitNodes: integer,
         number of points to include in the initial graph
     MaxNumberOfIterations: integer,
@@ -1081,9 +1125,20 @@ def GrowLeaves(
     NumNodes: integer,
         the number of nodes of the principal graph
     Lambda: real,
-        the lambda parameter used the compute the elastic energy
+        edge stretching elasticity: weight of the sum of squared edge lengths
+        in the elastic energy
     Mu: real,
-        the lambda parameter used the compute the elastic energy
+        star bending elasticity: weight of the deviation of each star centre
+        from the mean of its neighbours in the elastic energy.
+        Lambda and Mu are absolute weights, while the data term of the energy
+        is a mean (point weights are normalised to sum to 1); they are not
+        rescaled with the number of nodes or the scale of the data. The
+        defaults (Lambda=0.01, Mu=0.1) suit graphs grown with the grammars.
+        Used to fit or refit a fixed graph (e.g. with refitGraph), they
+        contract it: a lattice fitted to points along its own edges loses
+        about 22% of its total edge length, from 25 to 1600 nodes. Values
+        divided by the number of nodes (e.g. Lambda=0.01/n_nodes) contract
+        it much less (7% at 25 nodes, under 1% from 400 nodes).
     InitNodes: integer,
         number of points to include in the initial graph
     MaxNumberOfIterations: integer,

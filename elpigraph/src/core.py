@@ -385,27 +385,21 @@ def ComputeSpringLaplacianMatrix(ElasticMatrix):
     # clique.
     StarCenterIndices = (Mu > 0).nonzero()[0]
     S = np.zeros((NumberOfNodes, NumberOfNodes))
+    # Each star's contribution is added in place: allocating a full
+    # NumberOfNodes x NumberOfNodes matrix per star made this O(n^3).
     for i in range(StarCenterIndices.size):
-        Spart = np.zeros((NumberOfNodes, NumberOfNodes))
+        c = StarCenterIndices[i]
+        mu = Mu[c]
         # leaves indices
-        leaves = Lambda[StarCenterIndices[i]] > 0
-        ind_leaves = (leaves).nonzero()[0]
+        ind_leaves = (Lambda[c] > 0).nonzero()[0]
         # order of the star
-        K = leaves.sum()
-        Spart[StarCenterIndices[i], StarCenterIndices[i]] = Mu[
-            StarCenterIndices[i]
-        ]
+        K = ind_leaves.size
+        S[c, c] += mu
         for j in ind_leaves:
-            Spart[StarCenterIndices[i], j] = -Mu[StarCenterIndices[i]] / K
-            Spart[j, StarCenterIndices[i]] = -Mu[StarCenterIndices[i]] / K
-        tmp = np.repeat(leaves, ElasticMatrix.shape[0]).reshape(
-            (-1, ElasticMatrix.shape[0])
-        )
-        tmp_r, tmp_c = np.where(np.logical_and(tmp, tmp.transpose()))
-        K2 = K ** 2
-        for it in range(len(tmp_r)):
-            Spart[tmp_r[it], tmp_c[it]] = Mu[StarCenterIndices[i]] / K2
-        S = S + Spart
+            S[c, j] -= mu / K
+            S[j, c] -= mu / K
+            for l in ind_leaves:
+                S[j, l] += mu / K ** 2
     return E + S
 
 

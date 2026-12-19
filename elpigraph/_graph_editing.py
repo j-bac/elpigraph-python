@@ -214,6 +214,22 @@ def find_all_cycles(G, source=None, cycle_length_limit=None):
     return [list(i) for i in output_cycles]
 
 
+def _cycle_nodes(edges):
+    """Sorted list of the nodes that lie on at least one cycle of the graph.
+
+    A node lies on a simple cycle exactly when it belongs to a biconnected
+    component with three or more nodes. This runs in time linear in the number
+    of edges, unlike enumerating all simple cycles (see find_all_cycles), whose
+    number grows exponentially with the number of loops in the graph.
+    Parallel edges and self-loops are ignored, as with find_all_cycles.
+    """
+    G = nx.Graph(np.asarray(edges).tolist())
+    G.remove_edges_from(nx.selfloop_edges(G))
+    return sorted(
+        {int(v) for b in nx.biconnected_components(G) if len(b) > 2 for v in b}
+    )
+
+
 # def in_hull(points, queries):
 #    hull = _Qhull(
 #        b"i",
@@ -696,7 +712,7 @@ def findPaths(
 
     ### optionally refit the entire graph ###
     if fit_loops:
-        cycle_nodes = np.concatenate(find_all_cycles(nx.Graph(merged_edges.tolist())))
+        cycle_nodes = _cycle_nodes(merged_edges)
 
         ElasticMatrix = elpigraph.src.core.MakeUniformElasticMatrix_with_cycle(
             merged_edges,
@@ -827,12 +843,7 @@ def addPath(
     _merged_nodep = np.concatenate((init_nodes_pos, nodep[2:]))
 
     if refit_graph:
-        cycle_nodes = elpigraph._graph_editing.find_all_cycles(
-            nx.Graph(_merged_edges.tolist())
-        )
-
-        if len(cycle_nodes) > 0:
-            cycle_nodes = flatten(cycle_nodes)
+        cycle_nodes = _cycle_nodes(_merged_edges)
 
         ElasticMatrix = elpigraph.src.core.MakeUniformElasticMatrix_with_cycle(
             _merged_edges,
@@ -945,9 +956,7 @@ def delPath(
     if refit_graph:
         nodep, edges = _PG["NodePositions"], _PG["Edges"][0]
 
-        cycle_nodes = elpigraph._graph_editing.find_all_cycles(nx.Graph(edges.tolist()))
-        if len(cycle_nodes) > 0:
-            cycle_nodes = flatten(cycle_nodes)
+        cycle_nodes = _cycle_nodes(edges)
 
         ElasticMatrix = elpigraph.src.core.MakeUniformElasticMatrix_with_cycle(
             edges,
@@ -983,6 +992,36 @@ def refitGraph(
     cycle_Mu=None,
     cycle_Lambda=None,
 ):
+    """Refit the node positions of an existing graph to data, keeping its edges.
+
+    Parameters
+    ----------
+    X : np.ndarray (n_points, n_dims)
+        Data.
+    PG : dict
+        ElPiGraph structure with "NodePositions", "Edges", and "Lambda" and
+        "Mu" (used when the arguments below are None).
+        PG["NodePositions"] is replaced by the refitted positions.
+    shift_nodes_pos : dict, optional
+        {node index: position}. These nodes are moved to the given positions
+        and kept fixed during the fit.
+    PointWeights : np.ndarray (n_points, 1), optional
+        Weights of the data points.
+    Mu, Lambda : float, optional
+        Star bending and edge stretching elasticities. Default PG["Mu"] and
+        PG["Lambda"].
+        These are absolute weights against a data term that is a mean over
+        points, and are not rescaled with graph size. With the values
+        computeElasticPrincipalTree uses by default (Lambda=0.01, Mu=0.1) a
+        refit contracts the graph: a lattice fitted to points along its own
+        edges loses about 22% of its total edge length, from 25 to 1600
+        nodes. Values divided by the number of nodes
+        (e.g. Lambda=0.01/n_nodes) contract it much less (7% at 25 nodes,
+        under 1% from 400 nodes).
+    cycle_Mu, cycle_Lambda : float, optional
+        Elasticities used for the nodes and edges on cycles of the graph.
+        Default Mu and Lambda.
+    """
 
     init_nodes_pos, init_edges = PG["NodePositions"], PG["Edges"][0]
 
@@ -1012,9 +1051,7 @@ def refitGraph(
         X, fix_nodes_pos, 10 ** 6, SquaredX=SquaredX
     )
 
-    cycle_nodes = find_all_cycles(nx.Graph(fix_edges.tolist()))
-    if len(cycle_nodes) > 0:
-        cycle_nodes = flatten(cycle_nodes)
+    cycle_nodes = _cycle_nodes(fix_edges)
 
     ElasticMatrix = elpigraph.src.core.MakeUniformElasticMatrix_with_cycle(
         fix_edges,
