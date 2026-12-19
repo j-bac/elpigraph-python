@@ -740,8 +740,11 @@ def ApplyOptimalGraphGrammarOperation(
         list_energies = [r[1] for r in results]
         idx = list_energies.index(min(list_energies))
         NewNodePositions, minEnergy, partition, Dist, MSE, EP, RP = results[idx]
-        AdjustVect = AdjustVectAll[idx]
-        NewElasticMatrix = ElasticMatricesAll[idx]
+        # results follow Valid_configurations, not all candidates
+        AdjustVect = AdjustVectAll[Valid_configurations[idx]]
+        NewElasticMatrix = ElasticMatricesAll[Valid_configurations[idx]]
+        StoreMergedElasticMatrix = None
+        StoreMergedNodePositions = None
 
     else:
         minEnergy = np.inf
@@ -1161,8 +1164,11 @@ def ApplyOptimalGraphGrammarOperation_v2(
         list_energies = [r[1] for r in results]
         idx = list_energies.index(min(list_energies))
         NewNodePositions, minEnergy, partition, Dist, MSE, EP, RP = results[idx]
-        AdjustVect = AdjustVectAll[idx]
-        NewElasticMatrix = ElasticMatricesAll[idx]
+        # results follow Valid_configurations, not all candidates
+        AdjustVect = AdjustVectAll[Valid_configurations[idx]]
+        NewElasticMatrix = ElasticMatricesAll[Valid_configurations[idx]]
+        StoreMergedElasticMatrix = None
+        StoreMergedNodePositions = None
 
     else:
         minEnergy = np.inf
@@ -1597,8 +1603,11 @@ def ApplyOptimalGraphGrammarOperation_v3(
         list_energies = [r[1] for r in results]
         idx = list_energies.index(min(list_energies))
         NewNodePositions, minEnergy, partition, Dist, MSE, EP, RP = results[idx]
-        AdjustVect = AdjustVectAll[idx]
-        NewElasticMatrix = ElasticMatricesAll[idx]
+        # results follow Valid_configurations, not all candidates
+        AdjustVect = AdjustVectAll[Valid_configurations[idx]]
+        NewElasticMatrix = ElasticMatricesAll[Valid_configurations[idx]]
+        StoreMergedElasticMatrix = None
+        StoreMergedNodePositions = None
 
     else:
         minEnergy = np.inf

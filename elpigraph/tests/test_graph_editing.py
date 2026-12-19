@@ -70,3 +70,28 @@ def test_spring_laplacian_matches_reference():
         np.testing.assert_allclose(
             ComputeSpringLaplacianMatrix(EM), _spring_laplacian_reference(EM), atol=1e-12
         )
+
+
+@pytest.fixture
+def tree_data():
+    import os
+    return np.genfromtxt(
+        os.path.join(os.path.dirname(__file__), "..", "..", "data", "tree_data.csv"),
+        delimiter=",",
+    )
+
+
+def test_tree_mode2_and_verbose(tree_data):
+    # energy without PointWeights used to fail to compile (Mode=2, verbose=True)
+    for kw in ({"Mode": 2}, {"verbose": True}):
+        pg = elpigraph.computeElasticPrincipalTree(tree_data, NumNodes=10, **kw)[0]
+        assert pg["NodePositions"].shape == (10, tree_data.shape[1])
+
+
+def test_tree_n_cores_matches_serial(tree_data):
+    # the parallel branch used to raise UnboundLocalError; MinParOp=1 makes
+    # it run from the first grammar steps
+    serial = elpigraph.computeElasticPrincipalTree(tree_data, NumNodes=10, n_cores=1, MinParOp=1)[0]
+    parallel = elpigraph.computeElasticPrincipalTree(tree_data, NumNodes=10, n_cores=2, MinParOp=1)[0]
+    np.testing.assert_allclose(parallel["NodePositions"], serial["NodePositions"])
+    np.testing.assert_array_equal(parallel["Edges"][0], serial["Edges"][0])

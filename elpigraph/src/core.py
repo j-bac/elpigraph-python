@@ -797,7 +797,7 @@ def PrimitiveElasticGraphEmbedment(
         # if FixNodesAtPoints != []:
         #    dists = np.concatenate((FixedNodesDists, move_dists))
         OldElasticEnergy, MSE, EP, RP = ComputePrimitiveGraphElasticEnergy(
-            NodePositions, ElasticMatrix, move_dists
+            NodePositions, ElasticMatrix, move_dists, move_PointWeights
         )
 
     ElasticEnergy = 0

@@ -48,7 +48,10 @@ def ComputePrimitiveGraphElasticEnergy(
     //' * RP is the RP component of the energy
     """
 
-    MSE = np.sum(dists * PointWeights) / np.sum(PointWeights)
+    if PointWeights is None:
+        MSE = np.sum(dists) / dists.size
+    else:
+        MSE = np.sum(dists * PointWeights) / np.sum(PointWeights)
 
     Mu = np.diag(ElasticMatrix)
     Lambda = np.triu(ElasticMatrix, 1)
@@ -213,7 +216,10 @@ def ComputePenalizedPrimitiveGraphElasticEnergy_v2(
     //' * EP is the EP component of the energy
     //' * RP is the RP component of the energy
     """
-    MSE = np.sum(dists * PointWeights) / np.sum(PointWeights)
+    if PointWeights is None:
+        MSE = np.sum(dists) / dists.size
+    else:
+        MSE = np.sum(dists * PointWeights) / np.sum(PointWeights)
 
     Mu = np.diag(ElasticMatrix)
     Lambda = np.triu(ElasticMatrix, 1)
