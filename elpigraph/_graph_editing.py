@@ -1010,14 +1010,13 @@ def refitGraph(
     Mu, Lambda : float, optional
         Star bending and edge stretching elasticities. Default PG["Mu"] and
         PG["Lambda"].
-        These are absolute weights against a data term that is a mean over
-        points, and are not rescaled with graph size. With the values
-        computeElasticPrincipalTree uses by default (Lambda=0.01, Mu=0.1) a
-        refit contracts the graph: a lattice fitted to points along its own
-        edges loses about 22% of its total edge length, from 25 to 1600
-        nodes. Values divided by the number of nodes
-        (e.g. Lambda=0.01/n_nodes) contract it much less (7% at 25 nodes,
-        under 1% from 400 nodes).
+        These are absolute weights, while the data term of the energy is a
+        mean over points. The defaults of computeElasticPrincipalTree
+        (Lambda=0.01, Mu=0.1) suit graphs grown with the grammars. Used to
+        refit a fixed graph they contract it: a lattice fitted to points
+        along its own edges loses about 22% of its total edge length, from
+        25 to 1600 nodes. Smaller values reduce the contraction, but values
+        that are too small let the graph follow the noise in the data.
     cycle_Mu, cycle_Lambda : float, optional
         Elasticities used for the nodes and edges on cycles of the graph.
         Default Mu and Lambda.
